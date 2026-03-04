@@ -1,6 +1,6 @@
 Welcome to the Sendium Installation Guide. This document provides step-by-step instructions on how to deploy the Sendium SMS Gateway in your environment. Sendium is containerized, making it easy to deploy using Docker or Docker Compose.
 
-1. System Requirements
+## 1. System Requirements
 > Before deploying Sendium, ensure your host machine or server meets the following network and resource requirements.
 
 > Network Ports
@@ -18,7 +18,7 @@ Welcome to the Sendium Installation Guide. This document provides step-by-step i
 
 > Production Setup: 2+ CPU Cores, 4GB+ RAM.
 
-2. Choosing the Right Docker Image
+## 2. Choosing the Right Docker Image
 > Sendium provides two distinct Docker images hosted on Docker Hub under cytechmobile/sendium, optimized for different infrastructure needs:
 
 > Standard Image (JVM) * Best for: Traditional server environments with ample memory, where peak long-term throughput is the primary goal.
@@ -28,7 +28,7 @@ Welcome to the Sendium Installation Guide. This document provides step-by-step i
 > Best for: Cloud-native environments, microservices architectures, or edge devices. Compiled Ahead-of-Time (AoT), it offers near-instant startup times and a drastically reduced memory footprint.
 > Tag: latest-native
 
-3. Quick Start: Running via Docker CLI
+## 3. Quick Start: Running via Docker CLI
 If you want to quickly spin up Sendium for testing or development, you can use the standard Docker CLI.
 To run the Standard version:
 
@@ -47,7 +47,7 @@ Bash
 >   -p 8080:8080 \
 >   cytechmobile/sendium:latest-native
 
-4. Production Deployment: Docker Compose
+## 4. Production Deployment: Docker Compose
 For more robust deployments—especially when you need to pass multiple environment variables or connect Sendium to other services (like a database or Redis cache)—we highly recommend using Docker Compose.
 
 Create a docker-compose.yml file in your deployment directory:
@@ -74,7 +74,7 @@ Start the application by running the following command in the same directory as 
 Bash
 > docker-compose up -d
 
-5. Accessing the Application
+## 5. Accessing the Application
 Once the container is up and running, you can access the different components of Sendium using your web browser or API clients (like Postman):
 
 > Sendium Dashboard (UI): http://localhost:5173

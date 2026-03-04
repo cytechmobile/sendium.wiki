@@ -1,17 +1,20 @@
 # Project Roadmap
 
-This document outlines the high-level goals and future direction of the project.
+## Phase 1: Resilience & compatibility
 
-## Q4 2025: T
-- **Theme:** T
-- **Key Initiatives:**
-    - T
-    - T
-    - T
+* Kannel configuration parity (easy migration mindset)
+* SMPP over TLS
+* Prometheus /metrics endpoint (Grafana-ready observability)
+* Priority queues & fairness (OTPs always jump the line)
 
-## Q1 2026: T
-- **Theme:** T
-- **Key Initiatives:**
-    - T
-    - T
-    - T
+## Phase 2: Advanced routing & intelligence
+
+* Automatic fallback/retry paths
+* Health-based rerouting (low deliverability detection)
+* Load balancing across providers
+* Billing-aware + HLR/MNP-informed routing
+
+## Phase 3: Scale & integrations
+
+* Apache Kafka integration for massive async throughput
+* Foundations for multichannel routing (e.g., WhatsApp, RCS, Email)

@@ -1,4 +1,3 @@
-# Project Roadmap
 
 ## Phase 1: Resilience & compatibility
 

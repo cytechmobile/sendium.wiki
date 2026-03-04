@@ -1,4 +1,3 @@
-# Configuration Manual
 
 Sendium is designed to be highly configurable. Since it currently operates without a traditional relational database, all routing rules, vendor configurations, and API keys are managed dynamically via JSON files and environment variables. 
 

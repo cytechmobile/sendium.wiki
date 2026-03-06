@@ -38,8 +38,9 @@ Bash
 >   -p 5173:5173 \
 >   -p 8080:8080 \
 >   cytechmobile/sendium:latest
-To run the Native (GraalVM) version:
 
+
+To run the Native (GraalVM) version:
 Bash
 > docker run -d \
 >   --name sendium-gateway \

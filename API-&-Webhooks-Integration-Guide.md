@@ -34,7 +34,6 @@ To send an SMS, make a `POST` request to the `/api/sms/send` endpoint.
 * `from`: The sender ID or phone number.
 * `to`: The recipient's phone number.
 * `text`: The content of the message.
-* `coding`: (Optional) The data coding scheme (e.g., "0" for standard text, "8" for Unicode).
 * `forwardUrl`: (Optional) A specific webhook URL to receive DLRs for *this specific message*.
 
 **Successful Response (200 OK):**

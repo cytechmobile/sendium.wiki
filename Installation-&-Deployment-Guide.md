@@ -6,7 +6,7 @@ Welcome to the Sendium Installation Guide. This document provides step-by-step i
 > Network Ports
 > Sendium requires the following ports to be available on the host machine:
 
-> 5173: Frontend User Interface (UI).
+> 2775: Smpp Server
 
 > 8080: Backend REST API and Swagger UI.
 
@@ -35,7 +35,7 @@ To run the Standard version:
 Bash
 > docker run -d \
 >   --name sendium-gateway \
->   -p 5173:5173 \
+>   -p 2775:2775\
 >   -p 8080:8080 \
 >   cytechmobile/sendium:latest
 
@@ -44,7 +44,7 @@ To run the Native (GraalVM) version:
 Bash
 > docker run -d \
 >   --name sendium-gateway \
->   -p 5173:5173 \
+>   -p 2775:2775\
 >   -p 8080:8080 \
 >   cytechmobile/sendium:latest-native
 
@@ -62,7 +62,7 @@ version: '3.8'
 >     container_name: sendium-gateway
 >     restart: unless-stopped
 >     ports:
->       - "5173:5173"   # UI Port
+>       - "2775:2775"   # Smpp Server port
 >       - "8080:8080"   # Backend / API Port
 >     environment:
 >       # Add your environment variables here
@@ -78,10 +78,8 @@ Bash
 ## 5. Accessing the Application
 Once the container is up and running, you can access the different components of Sendium using your web browser or API clients (like Postman):
 
-> Sendium Dashboard (UI): http://localhost:5173
-
 > Backend Base API: http://localhost:8080
 
 > Interactive API Documentation (Swagger): http://localhost:8080/swagger-ui
 
-Note: If you are deploying Sendium on a remote server, replace localhost with the IP address or domain name of your server. Ensure that your firewall or cloud security groups allow inbound traffic on ports 5173 and 8080.
+Note: If you are deploying Sendium on a remote server, replace localhost with the IP address or domain name of your server. Ensure that your firewall or cloud security groups allow inbound traffic on ports 2775 and 8080.

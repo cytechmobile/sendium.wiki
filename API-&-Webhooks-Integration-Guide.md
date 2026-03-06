@@ -28,7 +28,6 @@ To send an SMS, make a `POST` request to the `/api/sms/send` endpoint.
   "from": "SenderID",
   "to": "+1234567890",
   "text": "Hello from Sendium!",
-  "coding": "0", 
   "forwardUrl": "[https://your-app.com/webhooks/dlr](https://your-app.com/webhooks/dlr)" 
 }
 ```

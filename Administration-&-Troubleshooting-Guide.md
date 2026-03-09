@@ -2,7 +2,7 @@ The Sendium SMS Gateway provides a comprehensive web-based graphical user interf
 
 ## 1. Accessing the Dashboard
 Once your Docker containers are running, you can access the Sendium Administration Dashboard by opening your web browser and navigating to:
-* **URL:** `http://<your-server-ip>:5173`
+* **URL:** `http://<your-server-ip>:8080`
 
 *Note: Administrative actions via the UI require an Admin API key. Ensure your environment is configured with the `SMS_GATEWAY_API_KEY_ADMIN` variable as detailed in the Configuration Manual.*
 

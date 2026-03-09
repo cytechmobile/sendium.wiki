@@ -96,3 +96,393 @@ The Admin API allows you to programmatically configure the gateway without editi
 * **API Keys:** Manage client access.
     * `GET /api/admin/api-keys` - List all keys.
     * `PUT /api/admin/api-keys` - Update keys.
+
+## 5🚀 SMS Gateway API: Postman Collection
+This guide explains how to import and use the Postman collection for our SMS Gateway API. The collection includes pre-configured endpoints and sample request bodies for all available operations (API Keys, Routing Rules, SMPP Vendors, DLR, and SMS).
+
+Step 1: Import the Collection
+Copy the JSON: Copy the raw JSON code block from this page (check at the end)
+
+Open Postman: Launch your Postman desktop app or open the web workspace.
+
+Import: Click the Import button in the top left corner of Postman.
+
+Paste: Select Raw text and paste the JSON (or drag and drop the downloaded file).
+
+Click Import to finish. You should now see the sms-gateway API collection in your sidebar.
+
+Step 2: Configure Your API Key
+The collection is set up to automatically apply the authorization header (x-api-key) to every request inside it. You just need to add your personal/admin key.
+
+In the left sidebar, click on the sms-gateway API collection folder.
+
+In the main window, click the Authorization tab.
+
+You will see the Type is set to API Key.
+
+In the Value field, replace your-admin-api-key with your actual working API key.
+
+Click Save (or Ctrl+S / Cmd+S).
+
+Note: Because this is configured at the collection level, you do not need to add the header manually to individual requests.
+
+Step 3: Set the Base URL
+By default, the environment is pointed at a local server. You will need to update this to hit our actual development or production environments.
+
+Click on the sms-gateway API collection folder again.
+
+Navigate to the Variables tab.
+
+Find the baseUrl variable.
+
+Change the Current Value from http://localhost:8080 to the proper server URL (e.g., https://api.ourdomain.com).
+
+Click Save.
+
+Step 4: Make a Request!
+You are all set! Open any folder (like SMS), select a request (like Send an SMS message), modify the JSON body as needed, and hit Send.
+
+You can find a postman collection here:
+```
+{
+  "info": {
+    "name": "Sendium API",
+    "description": "Sendium API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "your-admin-api-key",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "API Key Management",
+      "description": "Operations for managing API keys",
+      "item": [
+        {
+          "name": "Get all API keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/api-keys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "api-keys"
+              ]
+            },
+            "description": "Retrieves a list of all API keys."
+          }
+        },
+        {
+          "name": "Update API keys",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"type\": \"admin\",\n    \"key\": \"string\",\n    \"systemId\": \"string\",\n    \"password\": \"string\"\n  }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/api-keys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "api-keys"
+              ]
+            },
+            "description": "Updates the list of API keys."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Routing Rules",
+      "description": "Operations for managing routing rules",
+      "item": [
+        {
+          "name": "Get Routing Rules",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/routing-rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "routing-rules"
+              ]
+            },
+            "description": "Retrieves the current routing rules grouped by rule group."
+          }
+        },
+        {
+          "name": "Update Routing Rules",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"ruleName\": \"string\",\n    \"conditions\": {\n      \"sender\": \"string\",\n      \"recipient\": \"string\",\n      \"textContains\": \"string\",\n      \"textMatchesRegex\": \"string\"\n    },\n    \"destinationId\": \"string\",\n    \"nextRuleGroupName\": \"string\"\n  }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/routing-rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "routing-rules"
+              ]
+            },
+            "description": "Updates the routing rules."
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMPP Vendor Configuration",
+      "description": "Operations for managing SMPP vendor configurations",
+      "item": [
+        {
+          "name": "Get all vendors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/vendors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "vendors"
+              ]
+            },
+            "description": "Retrieves a list of all SMPP vendors."
+          }
+        },
+        {
+          "name": "Create a new vendor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"string\",\n  \"enabled\": true,\n  \"host\": \"string\",\n  \"port\": 0,\n  \"systemId\": \"string\",\n  \"password\": \"string\",\n  \"reconnectIntervalSeconds\": 0,\n  \"enquireLinkIntervalSeconds\": 0,\n  \"transactionsPerSecond\": 0,\n  \"type\": \"string\",\n  \"httpApiKey\": \"string\",\n  \"httpApiUrl\": \"string\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/vendors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "vendors"
+              ]
+            },
+            "description": "Creates a new SMPP vendor."
+          }
+        },
+        {
+          "name": "Get a vendor by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/vendors/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "vendors",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Retrieves a single SMPP vendor by its ID."
+          }
+        },
+        {
+          "name": "Update a vendor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"string\",\n  \"enabled\": true,\n  \"host\": \"string\",\n  \"port\": 0,\n  \"systemId\": \"string\",\n  \"password\": \"string\",\n  \"reconnectIntervalSeconds\": 0,\n  \"enquireLinkIntervalSeconds\": 0,\n  \"transactionsPerSecond\": 0,\n  \"type\": \"string\",\n  \"httpApiKey\": \"string\",\n  \"httpApiUrl\": \"string\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/vendors/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "vendors",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Updates an existing SMPP vendor."
+          }
+        },
+        {
+          "name": "Delete a vendor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/vendors/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "vendors",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Deletes an SMPP vendor."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delivery Reports (DLR)",
+      "description": "Operations related to message delivery reports",
+      "item": [
+        {
+          "name": "Get DLR Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dlr/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dlr",
+                "status"
+              ]
+            },
+            "description": "Retrieves the status of all delivery reports."
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMS",
+      "description": "Operations for sending SMS messages",
+      "item": [
+        {
+          "name": "Send an SMS message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": \"string\",\n  \"to\": \"string\",\n  \"text\": \"string\",\n  \"timestamp\": \"string\",\n  \"coding\": \"string\",\n  \"internalId\": \"string\",\n  \"sessionId\": 0,\n  \"gateway\": \"string\",\n  \"forwardUrl\": \"string\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sms/send",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sms",
+                "send"
+              ]
+            },
+            "description": "Sends a new SMS message."
+          }
+        }
+      ]
+    }
+  ]
+}
+```

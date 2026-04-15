@@ -19,10 +19,10 @@ Welcome to the Sendium Installation Guide. This document provides step-by-step i
 > Production Setup: 2+ CPU Cores, 4GB+ RAM.
 
 ## 2. Choosing the Right Docker Image
-> Sendium provides two distinct Docker images hosted on Docker Hub under cytechmobile/sendium, optimized for different infrastructure needs:
+> Sendium provides two distinct Docker images hosted on Docker Hub under cytechdevs/sendium, optimized for different infrastructure needs:
 
 > Standard Image (JVM) * Best for: Traditional server environments with ample memory, where peak long-term throughput is the primary goal.
-> Tag: latest (e.g., cytechmobile/sendium:latest)
+> Tag: latest (e.g., cytechdevs/sendium:latest)
 
 > Native Image (GraalVM)
 > Best for: Cloud-native environments, microservices architectures, or edge devices. Compiled Ahead-of-Time (AoT), it offers near-instant startup times and a drastically reduced memory footprint.
@@ -37,7 +37,7 @@ Bash
 >   --name sendium-gateway \
 >   -p 2775:2775\
 >   -p 8080:8080 \
->   cytechmobile/sendium:latest
+>   cytechdevs/sendium:latest
 
 
 To run the Native (GraalVM) version:
@@ -46,7 +46,7 @@ Bash
 >   --name sendium-gateway \
 >   -p 2775:2775\
 >   -p 8080:8080 \
->   cytechmobile/sendium:latest-native
+>   cytechdevs/sendium:latest-native
 
 ## 4. Production Deployment: Docker Compose
 For more robust deployments—especially when you need to pass multiple environment variables or connect Sendium to other services (like a database or Redis cache)—we highly recommend using Docker Compose.

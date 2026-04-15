@@ -58,7 +58,7 @@ version: '3.8'
 
 > services:
 >   sendium:
->     image: cytechmobile/sendium:latest # Change to latest-native if preferred
+>     image: cytechdevs/sendium:latest # Change to latest-native if preferred
 >     container_name: sendium-gateway
 >     restart: unless-stopped
 >     ports:

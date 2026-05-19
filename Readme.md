@@ -20,9 +20,10 @@ Eliminate vendor lock-in, manage your own routing logic, and scale your messagin
 ---
 ## 🏢 Backed by Cytech
 
-Sendium is proudly created and maintained by **[Cytech](https://www.cytechmobile.com/)**. 
+**Sendium** is proudly created and maintained by **[Cytech](https://www.cytechmobile.com/)**. 
 
 With over 20 years of experience building high-performance telecommunications software, we open-sourced Sendium to provide the community with a modern, reliable Kannel alternative. Sendium is also the underlying routing engine that powers **[mcore](https://www.cytechmobile.com/mobile/mcore-a2p-wholesale-platform/)**, our complete enterprise business platform.
+
 ---
 ## 🛠 Core Capabilities
 

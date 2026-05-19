@@ -19,7 +19,7 @@ Inside each table, routing rules are evaluated top-to-bottom. Every rule MUST fo
 | Component | Description | Example |
 | :--- | :--- | :--- |
 | **Target** | Where to send the message if the rule matches. This can be the name of a specific worker instance (e.g., `testRoute1`, `smppserver.smpp`) or the name of another routing table to evaluate (e.g., `MESSAGE`). | `testRoute1` |
-| **Attribute** | The property of the message you want to check. | `type`, `owner_id`, `from`, `to`, `body` |
+| **Attribute** | The property of the message you want to check. | `type`, `owner_id`, `from`, `to`, `body`, `product` |
 | **Operator** | The logical operator used to compare the attribute against the value. | `==`, `equals`, `default` |
 | **Value** | The specific value to match. | `0`, `123`, `SenderX` |
 
